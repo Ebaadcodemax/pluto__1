@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Pluto — Join the waitlist</title>
+    <meta
+      name="claude:search"
+      content="Waitlist landing page for Pluto, an AI video editor for creators. A dark, wine and sand coloured page with frosted glass panels, a floating editor timeline, a quote and a single Join waitlist button that opens an email sign-up card."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #000;
+        --ink: #f5f0e7;
+        --sand: #c0a58c;
+        --rose: #d4748f;
+        --wine: #713447;
+        --deep: #521d2b;
+        --glass: rgba(255, 255, 255, 0.06);
+        --edge: rgba(255, 255, 255, 0.14);
+        --serif: Newsreader, Georgia, serif;
+        --sans: Inter, system-ui, sans-serif;
+        color-scheme: dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.5 var(--sans);
+        overflow-x: hidden;
+      }
+      .glow {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .g1 {
+        width: 46vw;
+        height: 46vw;
+        left: -12vw;
+        top: -14vw;
+        background: radial-gradient(circle, var(--wine), transparent 70%);
+        opacity: 0.75;
+      }
+      .g2 {
+        width: 40vw;
+        height: 40vw;
+        right: -10vw;
+        bottom: -12vw;
+        background: radial-gradient(circle, #a8566e, transparent 70%);
+        opacity: 0.5;
+      }
+      .g3 {
+        width: 22vw;
+        height: 22vw;
+        right: 18vw;
+        top: 8vh;
+        background: radial-gradient(circle, var(--sand), transparent 70%);
+        opacity: 0.18;
+      }
+      .glass {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.03)
+        );
+        border: 1px solid var(--edge);
+        backdrop-filter: blur(22px) saturate(140%);
+        -webkit-backdrop-filter: blur(22px) saturate(140%);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+      .stage {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 20px 150px;
+        text-align: center;
+      }
+      .brand {
+        font-family: "Cormorant Garamond", Newsreader, Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(38px, 6vw, 56px);
+        letter-spacing: 0.02em;
+        line-height: 1;
+        background: linear-gradient(90deg, #e7ded0, var(--sand));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      blockquote {
+        margin: 34px 0 38px;
+        max-width: 800px;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(34px, 6.4vw, 72px);
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+      }
+      blockquote em {
+        font-style: italic;
+        background: linear-gradient(90deg, var(--sand), var(--rose));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font:
+          italic 500 26px "Cormorant Garamond",
+          Georgia,
+          serif;
+        letter-spacing: 0.03em;
+        color: #fff;
+        padding: 13px 44px 15px;
+        border-radius: 999px;
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        transition:
+          background 0.4s,
+          color 0.4s,
+          transform 0.4s;
+      }
+      .cta:hover {
+        background: #f5f0e7;
+        color: #000;
+        transform: translateY(-2px);
+      }
+      .cta:active {
+        transform: scale(0.98);
+      }
+      .cta:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--rose);
+        outline-offset: 3px;
+      }
+      .tl {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        width: min(880px, calc(100% - 32px));
+        border-radius: 22px;
+        padding: 14px 16px;
+        text-align: left;
+        font-size: 12px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 5px 0;
+      }
+      .row span {
+        width: 52px;
+        color: var(--sand);
+        flex: none;
+      }
+      .lane {
+        position: relative;
+        flex: 1;
+        height: 20px;
+      }
+      .clip {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        border-radius: 7px;
+        padding: 0 9px;
+        line-height: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 11px;
+      }
+      .v {
+        background: rgba(113, 52, 71, 0.85);
+      }
+      .s {
+        background: rgba(231, 222, 208, 0.9);
+        color: #1c1b1b;
+      }
+      .a {
+        background: rgba(192, 165, 140, 0.85);
+        color: #1c1b1b;
+      }
+      .playhead {
+        position: absolute;
+        left: 21%;
+        top: -4px;
+        bottom: -4px;
+        width: 2px;
+        background: var(--rose);
+        box-shadow: 0 0 12px var(--rose);
+      }
+      dialog {
+        border: none;
+        background: none;
+        padding: 0;
+        color: var(--ink);
+        margin: auto;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(8px);
+      }
+      .card {
+        width: min(420px, 92vw);
+        padding: 30px;
+        border-radius: 26px;
+        text-align: center;
+      }
+      .card h2 {
+        font: 500 30px var(--serif);
+        margin: 0 0 6px;
+      }
+      .card p {
+        margin: 0 0 20px;
+        color: var(--sand);
+      }
+      input {
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        border: 1px solid var(--edge);
+        background: rgba(0, 0, 0, 0.35);
+        color: var(--ink);
+        font: inherit;
+        margin-bottom: 12px;
+      }
+      .card .cta {
+        width: 100%;
+        padding: 14px 20px;
+      }
+      .x {
+        margin-top: 12px;
+        background: none;
+        border: none;
+        color: var(--sand);
+        cursor: pointer;
+        font: inherit;
+      }
+      @media (max-width: 600px) {
+        .tl {
+          display: none;
+        }
+        .stage {
+          padding-bottom: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+    <main class="stage">
+      <div class="brand">Pluto</div>
+      <blockquote>
+        “The edit should sound like <em>you</em>, not the software.”
+      </blockquote>
+      <button class="cta" id="open">Join waitlist</button>
+
+      <div class="tl glass" aria-hidden="true">
+        <div class="row">
+          <span>Subtitles</span>
+          <div class="lane">
+            <i class="clip s" style="left: 0; width: 30%"
+              >Okay, this fish thali</i
+            ><i class="clip s" style="left: 33%; width: 33%">Watch the masala</i
+            ><i class="clip s" style="left: 70%; width: 26%"
+              >Worth every rupee</i
+            >
+          </div>
+        </div>
+        <div class="row">
+          <span>Video</span>
+          <div class="lane">
+            <i class="clip v" style="left: 0; width: 30%">market-walk.mp4</i
+            ><i class="clip v" style="left: 30.5%; width: 38%"
+              >thali-closeup.mp4</i
+            ><i class="clip v" style="left: 69%; width: 31%">first-bite.mp4</i>
+          </div>
+        </div>
+        <div class="row">
+          <span>Voice</span>
+          <div class="lane">
+            <i class="clip a" style="left: 0; width: 83%"
+              >voiceover-take2.wav</i
+            >
+            <div class="playhead"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="dlg">
+      <div class="card glass">
+        <div id="form">
+          <h2>Join the waitlist</h2>
+          <p>Be first in when Pluto opens.</p>
+          <input
+            id="email"
+            type="email"
+            placeholder="you@email.com"
+            autocomplete="email"
+            aria-label="Email address"
+          />
+          <button class="cta" id="go">Join waitlist</button>
+        </div>
+        <div id="done" hidden>
+          <h2>You’re on the list.</h2>
+          <p>We’ll be in touch soon.</p>
+        </div>
+        <button class="x" id="close">Close</button>
+      </div>
+    </dialog>
+    <script>
+      const d = document.getElementById("dlg"),
+        e = document.getElementById("email");
+      document.getElementById("open").onclick = () => {
+        d.showModal();
+        e.focus();
+      };
+      document.getElementById("close").onclick = () => d.close();
+      d.addEventListener("click", (ev) => {
+        if (ev.target === d) d.close();
+      });
+      document.getElementById("go").onclick = async () => {
+        if (!e.checkValidity() || !e.value) {
+          e.focus();
+          return;
+        }
+        const button = document.getElementById("go");
+        button.disabled = true;
+        try {
+          const response = await fetch("/api/waitlist", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: e.value }),
+          });
+          if (!response.ok) throw new Error("Signup could not be saved.");
+          document.getElementById("form").hidden = true;
+          document.getElementById("done").hidden = false;
+        } catch (error) {
+          alert("Could not save your signup. Please try again.");
+        } finally {
+          button.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>
