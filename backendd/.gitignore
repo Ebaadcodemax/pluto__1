@@ -1,2 +1,5 @@
 __pycache__/
 waitlist.db
+.env
+.env.*
+!.env.example

@@ -1,31 +1,41 @@
 import json
 import os
 import re
-import sqlite3
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from dotenv import load_dotenv
+from pymongo import MongoClient
+from pymongo.errors import DuplicateKeyError, PyMongoError
 
-DATABASE_PATH = Path(
-    os.environ.get("DATABASE_PATH", str(Path(__file__).with_name("waitlist.db")))
-)
-INDEX_PATH = Path(__file__).with_name("index.html")
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+MONGODB_URI = os.environ.get("MONGODB_URI")
+INDEX_PATH = BASE_DIR / "index.html"
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
-def initialize_database():
-    with sqlite3.connect(DATABASE_PATH) as connection:
-        connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS waitlist (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                email TEXT NOT NULL UNIQUE,
-                created_at TEXT NOT NULL
-            )
-            """
+def connect_to_waitlist():
+    if not MONGODB_URI:
+        raise RuntimeError(
+            "MONGODB_URI is missing. Set it in backendd/.env or Render environment variables."
         )
+
+    client = MongoClient(MONGODB_URI, serverSelectionTimeoutMS=5000)
+    client.admin.command("ping")
+    collection = client["pluto"]["waitlist"]
+    collection.create_index("email", unique=True)
+    return client, collection
+
+
+class WaitlistHTTPServer(ThreadingHTTPServer):
+    def __init__(self, address, handler, collection):
+        super().__init__(address, handler)
+        self.collection = collection
 
 
 class WaitlistHandler(BaseHTTPRequestHandler):
@@ -84,16 +94,19 @@ class WaitlistHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            with sqlite3.connect(DATABASE_PATH) as connection:
-                connection.execute(
-                    """
-                    INSERT INTO waitlist (email, created_at)
-                    VALUES (?, ?)
-                    ON CONFLICT(email) DO NOTHING
-                    """,
-                    (email, datetime.now(timezone.utc).isoformat()),
-                )
-        except sqlite3.Error:
+            self.server.collection.update_one(
+                {"email": email},
+                {
+                    "$setOnInsert": {
+                        "email": email,
+                        "created_at": datetime.now(timezone.utc),
+                    }
+                },
+                upsert=True,
+            )
+        except DuplicateKeyError:
+            pass
+        except PyMongoError:
             self.log_error("Could not save waitlist signup")
             self._send_json(500, {"error": "Could not save signup"})
             return
@@ -102,9 +115,11 @@ class WaitlistHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    initialize_database()
+    mongo_client, waitlist_collection = connect_to_waitlist()
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), WaitlistHandler)
+    server = WaitlistHTTPServer(
+        ("0.0.0.0", port), WaitlistHandler, waitlist_collection
+    )
     print("Waitlist service listening on port {}".format(port))
     try:
         server.serve_forever()
@@ -112,3 +127,4 @@ if __name__ == "__main__":
         print("\nWaitlist backend stopped")
     finally:
         server.server_close()
+        mongo_client.close()

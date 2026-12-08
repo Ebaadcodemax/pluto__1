@@ -2,15 +2,11 @@ services:
   - type: web
     name: pluto-waitlist
     runtime: python
-    plan: starter
+    plan: free
     rootDir: backendd
-    buildCommand: python -m py_compile server.py
+    buildCommand: pip install -r requirements.txt
     startCommand: python server.py
     healthCheckPath: /health
     envVars:
-      - key: DATABASE_PATH
-        value: /var/data/waitlist.db
-    disk:
-      name: waitlist-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: MONGODB_URI
+        sync: false
