@@ -31,7 +31,8 @@ p{max-width:58ch;margin:0 0 1.1em}
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(245,240,231,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--taupe);padding-top:env(safe-area-inset-top,0px)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font:400 30px var(--serif);color:var(--bur);text-decoration:none;letter-spacing:-.03em}.logo i{font-weight:300}
+.logo{display:inline-flex;align-items:center;gap:8px;font:400 30px var(--serif);line-height:1;color:var(--bur);text-decoration:none;letter-spacing:-.03em}.logo i{font-weight:300}
+.logo-mark{display:block;width:clamp(20px,4vw,28px);height:auto;flex:none}
 .links{display:flex;align-items:center;gap:clamp(18px,3vw,40px)}
 .links a:not(.btn){text-decoration:none;font-size:15px;position:relative;padding:4px 0}
 .links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--bur);transform:scaleX(0);transform-origin:right;transition:transform .4s}
@@ -197,8 +198,12 @@ footer .c{border-top-color:#241e1e}
 .opts span{background:#fff;border-color:#fff;color:#000}
 .opts input:checked+span{background:#000;border-color:#fff;color:#fff}
 .opts span:hover{background:#e5e5e5;color:#000}
-#f-wait input[type=text],#f-wait input[type=email]{color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff}
-#f-wait input::placeholder{color:#bdbdbd;opacity:1}
+#f-contact input[type=text],#f-contact input[type=email],#f-contact textarea,
+#f-wait input[type=text],#f-wait input[type=email]{color:#f1e8da;-webkit-text-fill-color:#f1e8da;caret-color:#f1e8da;background-color:#141111}
+#f-contact input:-webkit-autofill,#f-contact textarea:-webkit-autofill,
+#f-wait input:-webkit-autofill{box-shadow:0 0 0 1000px #141111 inset;-webkit-text-fill-color:#f1e8da;caret-color:#f1e8da}
+#f-contact input::selection,#f-contact textarea::selection,
+#f-wait input::selection{background:#8a3148;color:#fff}
 .links a:not(.btn),.links .btn{background:#6e2437;border:1px solid #a8435d;border-radius:999px;color:#fff;font-size:14px;font-weight:600}
 .links a:not(.btn){padding:9px 14px}
 .links .btn{padding:11px 16px}
@@ -216,7 +221,7 @@ nav .logo{font-size:clamp(19px,5.8vw,30px);white-space:nowrap}
 </head>
 <body>
 <nav><div class="wrap">
-<a class="logo" href="#home" aria-label="Pluto AI home">Pluto<i>.</i></a>
+<a class="logo" href="#home" aria-label="Pluto AI home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pluto-mark-gradient" x1="20%" y1="8%" x2="82%" y2="94%"><stop stop-color="#f6d5bd"/><stop offset="1" stop-color="#c8788a"/></linearGradient></defs><circle cx="28" cy="36" r="25" fill="#3a151b"/><circle cx="35" cy="28" r="21" fill="url(#pluto-mark-gradient)"/><circle cx="53" cy="10" r="6" fill="#8a3148"/><path d="M35 21c1.2 4.7 2.8 6.3 7.5 7.5-4.7 1.2-6.3 2.8-7.5 7.5-1.2-4.7-2.8-6.3-7.5-7.5 4.7-1.2 6.3-2.8 7.5-7.5Z" fill="#6e2437"/></svg><span>Pluto<i>.</i></span></a>
 <div class="links"><a href="#home" data-r="home">Home</a><a href="#contact" data-r="contact">Contact Us</a><a class="btn" href="#waitlist"><span>Join Waitlist</span></a></div>
 </div></nav>
 
@@ -340,7 +345,7 @@ nav .logo{font-size:clamp(19px,5.8vw,30px);white-space:nowrap}
 </main>
 
 <footer><div class="wrap">
-<div><a class="logo" href="#home">Pluto<i>.</i></a><p style="margin-top:14px;max-width:36ch">An intelligent creative workspace for the next generation of content creators.</p></div>
+<div><a class="logo" href="#home" aria-label="Pluto home"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="pluto-footer-mark-gradient" x1="20%" y1="8%" x2="82%" y2="94%"><stop stop-color="#f6d5bd"/><stop offset="1" stop-color="#c8788a"/></linearGradient></defs><circle cx="28" cy="36" r="25" fill="#3a151b"/><circle cx="35" cy="28" r="21" fill="url(#pluto-footer-mark-gradient)"/><circle cx="53" cy="10" r="6" fill="#8a3148"/><path d="M35 21c1.2 4.7 2.8 6.3 7.5 7.5-4.7 1.2-6.3 2.8-7.5 7.5-1.2-4.7-2.8-6.3-7.5-7.5 4.7-1.2 6.3-2.8 7.5-7.5Z" fill="#6e2437"/></svg><span>Pluto<i>.</i></span></a><p style="margin-top:14px;max-width:36ch">An intelligent creative workspace for the next generation of content creators.</p></div>
 <ul><li><a href="#home">Home</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#waitlist">Join Waitlist</a></li></ul>
 <div class="c">Copyright © 2026 Pluto AI.</div>
 </div></footer>
